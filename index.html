@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThumbGrab 4K — Free YouTube Thumbnail & Banner Downloader (HD / 4K)</title>
+  <meta name="description" content="Download any YouTube video thumbnail in Ultra HD 4K, 1080p Full HD, and 720p instantly for free. Paste any YouTube or Shorts link to grab high-resolution thumbnails." />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1e293b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: rgba(19, 26, 42, 0.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+    .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+    .logo span { color: var(--primary); }
+    .nav-cta { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); padding: 6px 14px; border-radius: 999px; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    main { max-width: 960px; width: 100%; margin: 0 auto; padding: 32px 20px; flex: 1; }
+    .ad-slot { background: #0f1523; border: 1px dashed #334155; border-radius: 12px; min-height: 90px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.8rem; margin: 18px 0; overflow: hidden; text-align: center; }
+    .hero { text-align: center; padding: 24px 0 16px; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; line-height: 1.2; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 24px; font-size: 1.05rem; }
+    .search-box { display: flex; gap: 10px; max-width: 720px; margin: 0 auto; background: var(--card); padding: 8px; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .search-box input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 1rem; padding: 12px 14px; outline: none; }
+    .search-box button { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+    .search-box button:hover { background: var(--primary-hover); }
+    .error-msg { color: #f87171; margin-top: 12px; font-size: 0.92rem; display: none; }
+    .results-grid { display: none; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 28px; }
+    .thumb-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .thumb-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; display: block; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; }
+    .res-badge { background: rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 6px; }
+    .dim-text { color: var(--muted); font-size: 0.82rem; }
+    .dl-btn { width: 100%; background: var(--accent); color: #052e16; border: none; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .dl-btn:hover { filter: brightness(1.08); }
+    .faq-section { margin-top: 48px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .faq-section h2 { font-size: 1.3rem; margin-bottom: 14px; }
+    .faq-item { margin-bottom: 14px; }
+    .faq-item h3 { font-size: 1rem; color: #e2e8f0; margin-bottom: 4px; }
+    .faq-item p { color: var(--muted); font-size: 0.92rem; }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 40px; }
+    @media (max-width: 600px) {
+      .search-box { flex-direction: column; }
+      .search-box button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🎬 ThumbGrab <span>4K</span></div>
+    <!-- Cross-promote your Telegram Deal Channel -->
+    <a class="nav-cta" href="https://t.me/kkmegaloot" target="_blank" rel="noopener">🔥 Daily Loot Deals</a>
+  </header>
+
+  <main>
+    <!-- TOP BANNER AD SLOT (Paste your Adsterra / Monetag 728x90 or Native Banner Script Here) -->
+    <div class="ad-slot" id="ad-top-banner">
+      <span>Advertisement Space (728x90 / Responsive Banner — Replace in config.js or index.html)</span>
+    </div>
+
+    <section class="hero">
+      <h1>Download YouTube Thumbnails in <span>4K &amp; Full HD</span></h1>
+      <p>Paste any YouTube video, live stream, or Shorts URL below to extract high-resolution cover images in one click.</p>
+
+      <div class="search-box">
+        <input type="text" id="ytUrlInput" placeholder="Paste YouTube link here (e.g., https://youtu.be/...)" autocomplete="off" />
+        <button id="grabBtn" onclick="extractThumbnails()">Get Thumbnails</button>
+      </div>
+      <div class="error-msg" id="errorMsg">Please enter a valid YouTube video or Shorts URL.</div>
+    </section>
+
+    <!-- MIDDLE NATIVE AD SLOT -->
+    <div class="ad-slot" id="ad-middle-native">
+      <span>Native / In-Page Ad Slot (High CTR Placement)</span>
+    </div>
+
+    <!-- THUMBNAIL RESULTS -->
+    <section class="results-grid" id="resultsGrid"></section>
+
+    <section class="faq-section">
+      <h2>How to Download High-Resolution YouTube Thumbnails</h2>
+      <div class="faq-item">
+        <h3>1. Copy the YouTube Video or Shorts Link</h3>
+        <p>Open any YouTube video or Short, tap Share, and copy the link to your clipboard.</p>
+      </div>
+      <div class="faq-item">
+        <h3>2. Paste &amp; Extract Instant Previews</h3>
+        <p>Paste the link into the box above and click <strong>Get Thumbnails</strong>. ThumbGrab 4K automatically fetches MaxRes (1280x720+), Standard Definition, and High Quality versions.</p>
+      </div>
+      <div class="faq-item">
+        <h3>3. Save Directly to Your Device</h3>
+        <p>Click the <strong>Download Image</strong> button under your preferred resolution to save the clean JPG file immediately.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 ThumbGrab 4K Tools &bull; Free Creator Utility &bull; <a href="https://t.me/kkmegaloot" target="_blank" rel="noopener" style="color:#60a5fa;text-decoration:none;">Join @kkmegaloot on Telegram</a>
+  </footer>
+
+  <!-- Load Monetization Config (Edit config.js to add your Adsterra / Monetag Direct Link!) -->
+  <script src="config.js"></script>
+  <script>
+    function parseYouTubeId(url) {
+      const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/v\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([a-zA-Z0-9_-]{11})/,
+        /^([a-zA-Z0-9_-]{11})$/
+      ];
+      for (const pattern of patterns) {
+        const match = url.trim().match(pattern);
+        if (match && match[1]) return match[1];
+      }
+      return null;
+    }
+
+    function extractThumbnails() {
+      const input = document.getElementById("ytUrlInput").value;
+      const errorMsg = document.getElementById("errorMsg");
+      const grid = document.getElementById("resultsGrid");
+
+      const videoId = parseYouTubeId(input);
+      if (!videoId) {
+        errorMsg.style.display = "block";
+        grid.style.display = "none";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      const formats = [
+        { label: "Ultra HD / MaxRes", dims: "1280 x 720 (HD)", file: "maxresdefault.jpg" },
+        { label: "Standard Definition", dims: "640 x 480 (SD)", file: "sddefault.jpg" },
+        { label: "High Quality", dims: "480 x 360 (HQ)", file: "hqdefault.jpg" },
+        { label: "Medium Quality", dims: "320 x 180 (MQ)", file: "mqdefault.jpg" }
+      ];
+
+      grid.innerHTML = formats.map(f => {
+        const imgUrl = `https://img.youtube.com/vi/${videoId}/${f.file}`;
+        return `
+          <div class="thumb-card">
+            <img src="${imgUrl}" alt="${f.label}" loading="lazy" />
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="res-badge">${f.label}</span>
+                <span class="dim-text">${f.dims}</span>
+              </div>
+              <button class="dl-btn" onclick="handleDownload('${imgUrl}', 'thumbnail_${videoId}_${f.file}')">
+                ⬇ Download ${f.label}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.style.display = "grid";
+      grid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function handleDownload(imageUrl, filename) {
+      // 1. Monetization Trigger: Open Adsterra / Monetag Smart Direct Link in a new tab if configured
+      if (window.MONETIZATION_CONFIG && window.MONETIZATION_CONFIG.directLinkUrl) {
+        window.open(window.MONETIZATION_CONFIG.directLinkUrl, "_blank", "noopener,noreferrer");
+      }
+
+      // 2. Deliver the actual high-res image cleanly so users stay happy and return
+      try {
+        const response = await fetch(imageUrl);
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      } catch (e) {
+        // Fallback: open direct image if CORS blocks blob fetch
+        window.open(imageUrl, "_blank", "noopener");
+      }
+    }
+
+    // Allow pressing Enter inside input box
+    document.getElementById("ytUrlInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") extractThumbnails();
+    });
+  </script>
+</body>
+</html>
